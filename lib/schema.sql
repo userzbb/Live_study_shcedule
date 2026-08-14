@@ -1,5 +1,4 @@
 -- 直播学习作息表 DDL
--- 分类（数学/英语/政治/专业课/休息/复盘）
 CREATE TABLE IF NOT EXISTS categories (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     name        TEXT    NOT NULL UNIQUE,
@@ -9,23 +8,21 @@ CREATE TABLE IF NOT EXISTS categories (
     created_at  TEXT    DEFAULT (datetime('now','localtime'))
 );
 
--- 作息模板
 CREATE TABLE IF NOT EXISTS schedule_templates (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     name        TEXT    NOT NULL,
     description TEXT    DEFAULT '',
-    is_active   INTEGER DEFAULT 0,                 -- 同时只允许 1 个 active
+    is_active   INTEGER DEFAULT 0,
     created_at  TEXT    DEFAULT (datetime('now','localtime')),
     updated_at  TEXT    DEFAULT (datetime('now','localtime'))
 );
 
--- 模板中的时间槽
 CREATE TABLE IF NOT EXISTS schedule_items (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     template_id  INTEGER NOT NULL,
     category_id  INTEGER,
     start_time   TEXT    NOT NULL,                 -- "08:00" HH:MM
-    end_time     TEXT    NOT NULL,                 -- "10:30" HH:MM
+    end_time     TEXT    NOT NULL,
     task_name    TEXT    NOT NULL,
     note         TEXT    DEFAULT '',
     sort_order   INTEGER DEFAULT 0,
@@ -34,16 +31,15 @@ CREATE TABLE IF NOT EXISTS schedule_items (
 );
 CREATE INDEX IF NOT EXISTS idx_items_template ON schedule_items(template_id, start_time);
 
--- 每日实际执行记录（懒生成：打卡时才插入）
 CREATE TABLE IF NOT EXISTS daily_records (
     id                 INTEGER PRIMARY KEY AUTOINCREMENT,
-    record_date        TEXT    NOT NULL,           -- "2026-08-14"
+    record_date        TEXT    NOT NULL,           -- "2026-08-15"
     schedule_item_id   INTEGER,
     category_id        INTEGER,
     task_name_snapshot TEXT    NOT NULL,
     planned_start      TEXT,
     planned_end        TEXT,
-    actual_start       TEXT,                       -- ISO8601 datetime
+    actual_start       TEXT,                       -- ISO8601
     actual_end         TEXT,
     status             TEXT    NOT NULL DEFAULT 'pending'
                        CHECK(status IN ('pending','in_progress','completed','skipped','partial')),
@@ -59,7 +55,6 @@ CREATE UNIQUE INDEX IF NOT EXISTS uniq_record_per_day
     ON daily_records(record_date, schedule_item_id)
     WHERE schedule_item_id IS NOT NULL;
 
--- 应用元数据
 CREATE TABLE IF NOT EXISTS app_meta (
     key        TEXT PRIMARY KEY,
     value      TEXT NOT NULL,
