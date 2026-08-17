@@ -1,0 +1,14 @@
+services:
+  live-study-schedule:
+    build: .
+    image: live-study-schedule:latest
+    container_name: live-study-schedule
+    ports:
+      - "8854:8854"
+    volumes:
+      # 数据持久化：宿主机 ./data 目录挂载到容器 /app/data（SQLite 数据库）
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - TZ=Asia/Shanghai
+    restart: unless-stopped

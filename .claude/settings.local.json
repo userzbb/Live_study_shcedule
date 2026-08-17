@@ -56,7 +56,8 @@
       "Bash(printf '\\\\n# runtime data\\\\ndata/*.db\\\\ndata/*.db-journal\\\\n')",
       "Bash(echo \"EXIT=$?\")",
       "Bash(rm docs/plans/zany-rolling-seahorse.md)",
-      "Bash(rmdir docs/plans)"
+      "Bash(rmdir docs/plans)",
+      "Bash(node -e ':*)"
     ]
   }
 }
