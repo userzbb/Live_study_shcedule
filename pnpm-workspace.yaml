@@ -1,3 +1,5 @@
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+# 原生二进制由平台可选依赖（@img/sharp-*, unrs-resolver-*）提供，无需跑 postinstall 编译
+# （Docker 是 alpine/musl、无 rust 工具链，放行会让 next build 尝试源码编译而失败）
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
