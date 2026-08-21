@@ -50,4 +50,4 @@ data/*.db-shm
 *.db-wal
 *.db-shm
 
-.tmp*
+.tmp*.worktrees/
