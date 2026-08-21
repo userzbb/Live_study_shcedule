@@ -3,8 +3,8 @@
 FROM docker.m.daocloud.io/library/node:22-alpine AS builder
 WORKDIR /app
 
-# pnpm（npm 装，绕开 corepack 差异）
-RUN npm install -g pnpm@10.33.0
+# pnpm（npm 装最新，不钉版本；与本地保持一致）
+RUN npm install -g pnpm
 
 # 依赖层缓存
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
