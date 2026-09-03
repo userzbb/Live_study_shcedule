@@ -4,7 +4,8 @@ FROM docker.m.daocloud.io/library/node:22-alpine AS builder
 WORKDIR /app
 
 # pnpm（npm 装最新，不钉版本；与本地保持一致）
-RUN npm install -g pnpm
+# registry 走国内镜像（npmmirror），npmjs 大包下载在国内网络经常超时；能直连的也可改回
+RUN npm install -g pnpm && npm config set registry https://registry.npmmirror.com
 
 # 依赖层缓存
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
